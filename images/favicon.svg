@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="creamGlow" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFFDFB"/>
+      <stop offset="65%" stop-color="#FAF0EC"/>
+      <stop offset="100%" stop-color="#F1DDD7"/>
+    </radialGradient>
+    <linearGradient id="roseGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DF9E74"/>
+      <stop offset="50%" stop-color="#C86874"/>
+      <stop offset="100%" stop-color="#A64A58"/>
+    </linearGradient>
+    <linearGradient id="petalFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E38D96" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#D5A26F" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="petalCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D57680"/>
+      <stop offset="100%" stop-color="#B15260"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Luminous Pearl-Cream Medallion -->
+  <circle cx="32" cy="32" r="30.5" fill="url(#creamGlow)" stroke="url(#roseGoldStroke)" stroke-width="1.35"/>
+  <circle cx="32" cy="32" r="26.8" fill="none" stroke="url(#roseGoldStroke)" stroke-width="0.65" stroke-dasharray="1.5 2" opacity="0.65"/>
+
+  <!-- Delicate Minimalist Royal Crown -->
+  <g fill="none" stroke="url(#roseGoldStroke)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23.5 22.5 L25.5 16.2 L32 19.8 L38.5 16.2 L40.5 22.5 Z"/>
+    <line x1="24.2" y1="24.4" x2="39.8" y2="24.4" stroke-width="1"/>
+  </g>
+  <circle cx="25.5" cy="14.6" r="1.15" fill="#C86874"/>
+  <circle cx="32" cy="12.6" r="1.45" fill="#D5A26F"/>
+  <circle cx="38.5" cy="14.6" r="1.15" fill="#C86874"/>
+
+  <!-- Blooming Botanical Petals (British Perfume House Style) -->
+  <g transform="translate(32, 41)">
+    <!-- Outer left & right petals -->
+    <path d="M0 7 C-8 6, -15 -1, -13 -8 C-7 -8, -2 -2, 0 7 Z" fill="url(#petalFill)" stroke="url(#roseGoldStroke)" stroke-width="1.1"/>
+    <path d="M0 7 C8 6, 15 -1, 13 -8 C7 -8, 2 -2, 0 7 Z" fill="url(#petalFill)" stroke="url(#roseGoldStroke)" stroke-width="1.1"/>
+    <!-- Mid left & right petals -->
+    <path d="M0 7 C-6 2, -9 -7, -5 -13 C-1 -10, 0 -3, 0 7 Z" fill="url(#petalFill)" stroke="url(#roseGoldStroke)" stroke-width="1.15"/>
+    <path d="M0 7 C6 2, 9 -7, 5 -13 C1 -10, 0 -3, 0 7 Z" fill="url(#petalFill)" stroke="url(#roseGoldStroke)" stroke-width="1.15"/>
+    <!-- Center upright petal -->
+    <path d="M0 7 C-4.2 1, -4.5 -9.5, 0 -14.5 C4.5 -9.5, 4.2 1, 0 7 Z" fill="url(#petalCenter)" opacity="0.9"/>
+    <!-- Inner champagne dewdrop -->
+    <circle cx="0" cy="-2.5" r="1.6" fill="#FFF8F3"/>
+    <!-- Fine base stem curve -->
+    <path d="M-8 10 Q0 7.5 8 10" fill="none" stroke="url(#roseGoldStroke)" stroke-width="1" stroke-linecap="round"/>
+  </g>
+</svg>

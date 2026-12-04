@@ -1,0 +1,93 @@
+{
+  "contract": "Refresh the mobile nail service website around actual treatment photography. Visitors should see what the business offers and be able to browse treatments or go to booking in the opening view. Desktop uses a split hero, treatment grid and two-column menu. Mobile uses a stacked hero, expandable prices and a phone shortcut. Preserve the source site's prices, photos and telephone booking. The appointment form previews details locally because the original project contains no booking service.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Chrome keyboard checks covered the visible skip-link focus, native price disclosure with Enter, dialog autofocus, Escape and focus restoration. Checked 44 px primary touch targets and reduced-motion scroll. The tested text pairs range from 6.12:1 to 10.57:1 and the form control border contrast is 3.51:1."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Reviewed desktop and mobile renders and checked widths from 320 to 1920 CSS pixels, including both sides of the header and layout breakpoints. No horizontal overflow or clipped tested headings and controls. Long BIAB labels wrap adjacent to prices."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "A photo preview displays Loading photo… on open and replaces the status when the local image loads. The photo frame reserves its height."
+    },
+    "empty": {
+      "status": "not-applicable",
+      "reason": "Treatment, price and gallery data are authored in the page and have no user-controlled filter or search."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "A required booking field error and past-date error focus the affected control. An intentionally missing gallery photo shows an error and leaves the next photo reachable."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "An unavailable photo leaves the rest of the gallery usable. The booking review also succeeds when optional date and time are blank."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Service links open their price category, gallery preview changes with keyboard arrows, and a valid form shows the selected treatment and notes with a direct phone action. Editing retains the preferences."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The website has no account, protected screen, or permission-gated interaction."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-1440x900.png",
+      "observation": "Split hero, rose-brown utility band and visible primary and secondary actions."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-treatments.png",
+      "observation": "Four treatment images and aligned price actions."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-prices.png",
+      "observation": "Two-column treatment pricing."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-booking.png",
+      "observation": "Phone and hours alongside the booking form."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-gallery-image-unavailable.png",
+      "observation": "Unavailable photo with navigation available."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-390x844.png",
+      "observation": "Stacked hero, booking actions and mobile navigation."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-menu.png",
+      "observation": "Full-screen navigation with a close button, booking and call links."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-prices.png",
+      "observation": "One-column pricing with readable long treatment names."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-lightbox.png",
+      "observation": "Photo, caption and full-size navigation and close controls."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-booking.png",
+      "observation": "Direct call and start of the form before opening hours."
+    }
+  ]
+}
