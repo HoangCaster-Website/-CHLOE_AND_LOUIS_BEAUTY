@@ -465,7 +465,7 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
   });
 
   const revealItems = document.querySelectorAll(
-    '.section-header, .service-card, .price-card, .biab-content, .biab-media, .biab-option-card, .gallery-item, .mobile-card, .about-media, .about-content, .step-card, .why-card, .testimonial-slider, .direct-call-card, .hours-card, .booking-card'
+    '.section-header, .promise-card, .service-card, .price-card, .biab-content, .biab-media, .biab-option-card, .gallery-item, .mobile-card, .about-media, .about-content, .step-card, .why-card, .testimonial-slider, .direct-call-card, .hours-card, .booking-card, .cta-banner'
   );
 
   revealItems.forEach((el) => el.classList.add('reveal-ready'));

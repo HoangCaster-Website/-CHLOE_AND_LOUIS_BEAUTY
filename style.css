@@ -735,6 +735,51 @@ dialog.mobile-drawer::backdrop {
   transform: scale(1.02);
 }
 
+/* Floating Frosted-Glass Hero Editorial Badge */
+.hero-float-card {
+  position: absolute;
+  left: -1.5rem;
+  bottom: 1.5rem;
+  z-index: 3;
+  padding: 1rem 1.35rem;
+  border-radius: 20px;
+  background-color: rgba(253, 249, 246, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(206, 115, 124, 0.35);
+  box-shadow: 0 18px 42px rgba(68, 39, 45, 0.14);
+  animation: floatCardBob 5.5s ease-in-out infinite alternate;
+}
+
+.hero-float-stars {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--champagne-gold);
+  margin-bottom: 0.25rem;
+}
+
+.hero-float-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-style: italic;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.hero-float-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose-gold-dark);
+  margin-top: 0.2rem;
+}
+
+@keyframes floatCardBob {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
 /* Hero Pillars Bar */
 .hero-pillars {
   margin-top: clamp(2.5rem, 5vw, 3.75rem);
@@ -1012,9 +1057,35 @@ dialog.mobile-drawer::backdrop {
 }
 
 .service-image-wrap {
+  position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background-color: var(--bg-secondary);
+}
+
+.service-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(56, 30, 36, 0.18) 100%);
+  pointer-events: none;
+}
+
+.service-price-tag {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  padding: 0.26rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(206, 115, 124, 0.3);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--rose-gold-dark);
+  box-shadow: 0 6px 16px rgba(68, 39, 45, 0.08);
 }
 
 .service-image-wrap img {
@@ -1093,12 +1164,20 @@ dialog.mobile-drawer::backdrop {
 }
 
 .price-card {
-  background-color: rgba(255, 255, 255, 0.92);
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.price-card::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose-gold), var(--champagne-gold), var(--nude));
 }
 
 .price-card:hover {
@@ -1327,7 +1406,19 @@ dialog.mobile-drawer::backdrop {
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.45rem;
+  gap: 1.55rem;
+  padding-bottom: 1.5rem;
+}
+
+/* Curated editorial staggered rhythm on desktop */
+@media (min-width: 921px) {
+  .gallery-item:nth-child(3n + 2) {
+    transform: translateY(22px);
+  }
+
+  .gallery-item:nth-child(3n + 2):hover {
+    transform: translateY(16px);
+  }
 }
 
 .gallery-item {
@@ -1341,6 +1432,22 @@ dialog.mobile-drawer::backdrop {
   box-shadow: var(--shadow-soft);
   cursor: pointer;
   transition: transform 0.55s var(--ease-luxury), box-shadow 0.55s var(--ease-luxury), opacity 0.4s ease;
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(253, 247, 244, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-luxury), inset 0.45s var(--ease-luxury);
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+  inset: 12px;
 }
 
 .gallery-item[hidden] {
@@ -2411,6 +2518,75 @@ dialog.lightbox::backdrop {
 }
 
 /* ==========================================================================
+   GRAND PRE-FOOTER CALL TO ACTION BANNER
+   ========================================================================== */
+.section-cta {
+  padding-block: 1rem clamp(4rem, 7vw, 6rem);
+  background-color: var(--bg-secondary);
+}
+
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(3.25rem, 6vw, 5.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(206, 115, 124, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(213, 162, 111, 0.24) 0%, transparent 48%),
+    linear-gradient(135deg, #4B2A31 0%, #321A20 100%);
+  border: 1px solid rgba(232, 186, 139, 0.35);
+  box-shadow: 0 28px 70px rgba(48, 26, 31, 0.24);
+}
+
+.cta-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #E8BA8B;
+  margin-bottom: 1rem;
+}
+
+.cta-title {
+  font-size: clamp(2.3rem, 4.8vw, 3.7rem);
+  color: #FDF7F4;
+  margin-bottom: 1rem;
+}
+
+.cta-title em {
+  color: #F0C69E;
+}
+
+.cta-subtitle {
+  font-size: 1.04rem;
+  font-weight: 300;
+  color: rgba(253, 247, 244, 0.8);
+  max-width: 520px;
+  margin: 0 auto 2.3rem;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-cta-light {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FDF7F4;
+  border-color: rgba(232, 186, 139, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.btn-cta-light:hover {
+  background-color: #FDF7F4;
+  color: var(--velvet-plum-deep);
+  border-color: #FDF7F4;
+}
+
+/* ==========================================================================
    FOOTER (Rich Velvet Plum-Cocoa with Champagne Gold Accents)
    ========================================================================== */
 .site-footer {
@@ -2658,6 +2834,12 @@ dialog.lightbox::backdrop {
 
   .hero-media::before {
     display: none;
+  }
+
+  .hero-float-card {
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.85rem 1.15rem;
   }
 
   .mobile-cards-grid {
